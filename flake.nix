@@ -2,8 +2,12 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-24.05";
+    # Stable is the base: kernel, drivers, systemd and the whole graphical
+    # session (Hyprland, portals, Qt, Quickshell) move together on it.
+    # Leaf apps that benefit from a rolling release come from pkgs.unstable,
+    # picked one by one (see the overlay below and packages/graphical.nix).
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     # aseprite is unfree, so no cache ever has it and it recompiles (with
     # its bundled skia) on every nixpkgs bump. Pin it to its own nixpkgs and
     # only move this when a newer aseprite is wanted.
@@ -16,10 +20,10 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     zen-browser.url = "github:youwen5/zen-browser-flake";
-    zen-browser.inputs.nixpkgs.follows = "nixpkgs";
+    zen-browser.inputs.nixpkgs.follows = "nixpkgs-unstable";
     helium-browser = {
       url = "github:oxcl/nix-flake-helium-browser";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     codex-cli-nix = {
       url = "github:sadjow/codex-cli-nix";
@@ -57,7 +61,7 @@
     yorha.url = "github:berker-z/yorha-flake";
 
     home-manager = {
-      url = "github:nix-community/home-manager?ref=master";
+      url = "github:nix-community/home-manager?ref=release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -75,7 +79,6 @@
   outputs = inputs @ {
     self,
     nixpkgs,
-    nixpkgs-stable,
     nixpkgs-aseprite,
     home-manager,
     nixos-hardware,
@@ -87,15 +90,21 @@
     marcel,
     ...
   }: let
-    stablePkgs = import nixpkgs-stable {
-      system = "x86_64-linux";
-    };
     asepritePkgs = import nixpkgs-aseprite {
       system = "x86_64-linux";
       config.allowUnfree = true;
     };
 
     overlays = [
+      # pkgs.unstable: the rolling package set, used explicitly per package
+      # (pkgs.unstable.foo). Deliberately not layered over the base, so stable
+      # packages never rebuild against unstable dependencies.
+      (final: _prev: {
+        unstable = import inputs.nixpkgs-unstable {
+          system = final.stdenv.hostPlatform.system;
+          config.allowUnfree = true;
+        };
+      })
       rust-overlay.overlays.default
       codex-cli-nix.overlays.default
       inputs.obsidian-extensions.overlays.default
@@ -163,7 +172,6 @@
         copland-deps = inputs.copland.packages.${final.stdenv.hostPlatform.system}.deps;
       })
       (_final: _prev: {
-        libreoffice = stablePkgs.libreoffice-still;
         aseprite = asepritePkgs.aseprite;
         mcp-proxy = inputs.nixpkgs-mcp-proxy.legacyPackages.x86_64-linux.mcp-proxy;
       })

@@ -45,12 +45,12 @@
     gst_all_1.gst-libav
     # Pulls in deno; was disabled while deno's rusty-v8 failed to build, now
     # substituted from the binary cache again.
-    yt-dlp
+    unstable.yt-dlp
 
     # --- Development ---
     # Languages & Compilers
     nodejs
-    bun
+    unstable.bun
     gcc
     clang
     cmake
@@ -76,13 +76,13 @@
     # API / Proto tooling
     protobuf
     grpcurl
-    supabase-cli
+    unstable.supabase-cli
 
     # Editors & Tools
     micro
 
-    zed-editor
-    claude-code
+    unstable.zed-editor
+    unstable.claude-code
     hermes-agent-full
     hermes-agent-desktop
 
@@ -92,7 +92,7 @@
     wowup-cf
 
     # Browsers
-    google-chrome
+    unstable.google-chrome
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Communication
@@ -157,8 +157,8 @@
       playerctl
       spotify
       foliate
-      vivaldi
-      vivaldi-ffmpeg-codecs
+      unstable.vivaldi
+      unstable.vivaldi-ffmpeg-codecs
       vlc
       deluge
       appflowy

@@ -22,7 +22,7 @@
     sops
     age
 
-    claude-code
+    unstable.claude-code
     hermes-agent-full
     inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

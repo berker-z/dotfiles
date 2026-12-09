@@ -26,7 +26,7 @@
   services.copland = {
     enable = true;
     package = pkgs.copland;
-    runtimes = with pkgs; [claude-code git gh];
+    runtimes = with pkgs; [unstable.claude-code git gh];
     tray.enable = true;
   };
 
