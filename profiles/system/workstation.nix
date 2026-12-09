@@ -15,7 +15,6 @@
   hardware.i2c.enable = true;
   boot.kernelModules = ["i2c-dev"];
 
-  security.pam.services.greetd.enableGnomeKeyring = true;
   security.pam.services.hyprlock = {};
   programs.dconf.enable = true;
   programs.fish.shellAliases = {
@@ -108,13 +107,6 @@
         "Font Awesome"
       ];
     };
-  };
-
-  services.cron = {
-    enable = true;
-    systemCronJobs = [
-      "*/1 * * * * root ~/Projects/swast/ye.sh"
-    ];
   };
 
   fonts.fontDir = {
