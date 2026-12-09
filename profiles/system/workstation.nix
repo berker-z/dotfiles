@@ -71,6 +71,7 @@
   };
 
   services.gvfs.enable = true;
+  services.blueman.enable = true;
 
   fonts.packages = with pkgs; [
     et-book
@@ -81,7 +82,15 @@
     nerd-fonts.iosevka
   ];
 
-  xdg.portal.enable = true;
+  # programs.hyprland already registers xdg-desktop-portal-hyprland. GTK is
+  # the general fallback backend; KDE's portal backs Qt apps' dialogs.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.kdePackages.xdg-desktop-portal-kde
+    ];
+  };
 
   fonts.fontconfig = {
     enable = true;

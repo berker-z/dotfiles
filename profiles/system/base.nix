@@ -101,13 +101,16 @@
 
   nix = {
     package = pkgs.nix;
-    extraOptions = "experimental-features = nix-command flakes";
     gc = {
       automatic = true;
       dates = "weekly";
       options = "--delete-older-than 7d";
     };
     settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       auto-optimise-store = true;
       # Own flakes declare their cachix cache in nixConfig; stop asking
       # whether to honour it on every `nix develop`.

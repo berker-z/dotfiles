@@ -28,13 +28,9 @@
     HYPRCURSOR_THEME = "Bibata-Modern-Ice"; # new
 
     # misc frameworks
-    CLUTTER_BACKEND = "wayland";
     GDK_BACKEND = "wayland,x11,*";
 
     # electron/chromium flags
     NIXOS_OZONE_WL = "1";
-
-    # wlroots tweak
-    WLR_NO_HARDWARE_CURSORS = "1";
   };
 }

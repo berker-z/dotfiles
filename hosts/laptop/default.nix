@@ -130,6 +130,4 @@
     GSK_RENDERER = "ngl";
   };
   systemd.services.nvidia-powerd.enable = false;
-  # Enable Hyprland
-  programs.hyprland.enable = true;
 }

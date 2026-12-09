@@ -25,16 +25,11 @@
     ntfs3g # Kept per user request
     libnotify
     xdg-utils
-    xdg-desktop-portal
-    xdg-desktop-portal-hyprland
-    xdg-desktop-portal-gtk # Kept per user request
-    kdePackages.xdg-desktop-portal-kde
     ncdu
     asusctl
 
     # --- Networking & DNS ---
     networkmanagerapplet
-    dig
     whois
     dnsutils
     wireguard-tools
@@ -46,7 +41,6 @@
     pavucontrol
     alsa-utils
     wiremix
-    ffmpeg
     ffmpeg-full
     gst_all_1.gst-libav
     # Pulls in deno; was disabled while deno's rusty-v8 failed to build, now
@@ -66,7 +60,6 @@
     # Rust
     (rust-bin.stable.latest.default.override {extensions = ["rust-src"];})
     rust-analyzer
-    rustfmt
     sqlite
 
     # Language Servers & Formatters
@@ -79,7 +72,6 @@
     nixfmt
     alejandra
     nixd
-    nixpkgs-fmt
     stylua
     # API / Proto tooling
     protobuf
@@ -88,8 +80,6 @@
 
     # Editors & Tools
     micro
-
-    nix-ld
 
     zed-editor
     claude-code
@@ -132,19 +122,11 @@
     satty
 
     # --- Theming (Qt/GTK) ---
-    (whitesur-gtk-theme.override {
-      colorVariants = ["dark"];
-      opacityVariants = ["normal"];
-      themeVariants = ["default"];
-      schemeVariants = ["nord"];
-    })
     qt5.qtwayland
-    qt5.qtgraphicaleffects # Potentially redundant if not using SDDM effects
     kdePackages.breeze
     kdePackages.breeze-icons
     kdePackages.plasma-integration
     kdePackages.qqc2-desktop-style
-    inputs.hyprland-qtutils.packages.${pkgs.stdenv.hostPlatform.system}.default
     utterly-nord-plasma
 
     # --- Misc / Other ---
@@ -174,14 +156,11 @@
       slack
       playerctl
       spotify
-      bluez
-      blueman
       foliate
       vivaldi
       vivaldi-ffmpeg-codecs
       vlc
       deluge
-      steam
       appflowy
       telegram-desktop
       loupe
