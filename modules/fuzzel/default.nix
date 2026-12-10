@@ -10,7 +10,6 @@ terminal = "kitty";
 font = "Iosevka Nerd Font-16";
 prompt = "❯ ";
 width = "30";
-height = "0";
 horizontal-pad = "10";
 vertical-pad = "5";
 inner-pad = "5";
