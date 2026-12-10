@@ -104,4 +104,4 @@ printf '%s\n' \
   '2. Remove the USB after the machine turns off.' \
   '3. Move wired beside the router and connect Ethernet.' \
   '4. Press power once.' \
-  '5. From the desktop, follow wired-install-guide.html.'
+  '5. From the desktop, follow docs/wired-install-guide.html.'

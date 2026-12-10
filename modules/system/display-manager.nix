@@ -4,7 +4,6 @@
   pkgs,
   ...
 }: {
-  services.displayManager.sddm.enable = lib.mkForce false;
   services.displayManager.ly = {
     enable = true;
     settings = {

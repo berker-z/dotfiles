@@ -46,7 +46,7 @@
 
   # Hyprland 0.54 uses Aquamarine's AQ_DRM_DEVICES for GPU selection. The
   # stable by-path names contain colons, so expose a colon-free symlink for
-  # the AMD iGPU and make the compositor pin to that from hyp2.conf.
+  # the AMD iGPU and make the compositor pin to that from hyp2.lua.
   services.udev.extraRules = ''
     KERNEL=="card*", KERNELS=="0000:04:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/amd-igpu"
   '';

@@ -3,19 +3,19 @@ You are a coding agent living in my computer. Whenever you need logs, tests, etc
 # Purity & Respect
 
 - Preserve Nix purity and established workflows: do not add `extra-allowed-paths`, flake-level hacks, or sandbox breaks; do not force impurity to “make it work.”
-- Follow existing patterns and files (e.g., `vars.nix` for env vars, host modules for overrides). Ask before introducing new patterns or relocating settings.
+- Follow existing patterns and files (e.g., `modules/system/session-environment.nix` for session env vars, host modules for overrides). Ask before introducing new patterns or relocating settings.
 - Keep changes minimal and scoped; avoid hardcoding user paths unless already present. Do not touch key material locations unless explicitly requested.
 - When unsure, stop and research the correct approach instead of guessing or experimenting in-place. Respect that this config is long-lived and curated.
 
 ## Project Structure & Module Organization
 
-- `flake.nix`, `configuration.nix`, and `home.nix` define the base NixOS + Home Manager configuration; host-specific overlays live in `hosts/<host>/`.
+- `flake.nix` defines every host through `mkSystem`. Each host composes its system profiles in `hosts/<host>/default.nix` and its Home Manager profiles in `hosts/<host>/home.nix`. Profiles live in `profiles/system/` and `profiles/home/`; host-only hardware and overrides stay in `hosts/<host>/`.
 - Check the current host before host-specific work (`hostname` is enough) so changes and validation target the machine you are actually on.
-- `modules/` holds reusable modules (Hyprland, cornice, themes). Add new services as separate files and list them in `modules/default.nix` to keep imports tidy.
-- `packages.nix` centralizes system and home package selections; prefer edits here over scattering package adds.
+- `modules/` holds reusable modules (Hyprland, cornice, themes, system services). Add a new service as its own file and import it from the profile or host that needs it.
+- `packages/graphical.nix` (workstations) and `packages/server.nix` (wired) hold package selections; prefer edits there over scattering package adds.
 - `scripts/` contains small helpers (e.g., `updateio.sh` for rebuilds); keep new scripts idempotent and echo status.
 - `assets/` stores wallpapers and theme assets. Avoid committing large binaries; reference paths from modules instead.
-- `secrets.nix` is currently plain text—scrub tokens before pushing and prefer environment/age-based secrets for anything sensitive.
+- No secrets live in this repo. Keys stay in their home-directory locations; never commit tokens, and prefer age/sops-based secrets for anything new.
 
 ## Build, Test, and Development Commands
 
