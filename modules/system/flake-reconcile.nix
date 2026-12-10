@@ -75,6 +75,12 @@ in {
     ];
     wants = ["network-online.target"];
 
+    # This unit runs the switch. If the switch changes this unit, activation
+    # would otherwise stop it mid-run (killing the deploy before it records
+    # its revision) and start it again while the first switch is finishing.
+    # The new definition takes effect on the next run, as for nixos-upgrade.
+    restartIfChanged = false;
+
     environment = {
       HOME = "/root";
       NIX_CONFIG = "experimental-features = nix-command flakes";
