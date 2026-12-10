@@ -109,14 +109,6 @@
       codex-cli-nix.overlays.default
       inputs.obsidian-extensions.overlays.default
       (final: prev: {
-        codex = prev.codex.override {
-          stdenv =
-            final.stdenv
-            // {
-              inherit (final.stdenv.hostPlatform) isDarwin isLinux;
-            };
-        };
-
         # gnome-desktop 51 dropped the RR API from GnomeDesktop-3.0, but the
         # typelib still loads, so lutris 0.5.22 crashes on startup calling
         # GnomeDesktop.RRScreen. Only use it when present (falls back to the
@@ -134,11 +126,9 @@
         hermes-agent-full =
           inputs.hermes-agent.packages.${final.stdenv.hostPlatform.system}.minimal.override
           {
-            stdenv =
-              final.stdenv
-              // {
-                inherit (final.stdenv.hostPlatform) isDarwin isLinux;
-              };
+            # This nixpkgs' stdenv, not nixpkgs-hermes', so it links the
+            # system's glibc.
+            stdenv = final.stdenv;
             # Upstream ships no binary cache, so every group here is built
             # locally on each hermes or nixpkgs bump. Keep it to what is used:
             # tts/stt go through OpenAI (core), memory is core. `wake` would be
