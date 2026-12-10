@@ -18,7 +18,6 @@
     unzip
     zip
 
-    wireguard-tools
     sops
     age
 

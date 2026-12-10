@@ -3,6 +3,10 @@
     enable = true;
     openFirewall = true;
     extraSetFlags = ["--operator=${primaryUser}"];
+    # Lets these hosts use an exit node (otto-hermes): loosens the kernel's
+    # reverse-path filter, which otherwise drops the replies that come back
+    # through the tunnel.
+    useRoutingFeatures = "client";
   };
 
   services.openssh = {

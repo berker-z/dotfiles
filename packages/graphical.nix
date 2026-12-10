@@ -32,7 +32,6 @@
     networkmanagerapplet
     whois
     dnsutils
-    wireguard-tools
     tailscale
     mosh
     bluetuith # Restored
