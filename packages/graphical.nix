@@ -8,7 +8,6 @@
 }: {
   environment.systemPackages = with pkgs; [
     # --- Core System & Utils ---
-    openrgb-with-all-plugins
     git
     gh # Restored
     curl
@@ -86,10 +85,6 @@
     hermes-agent-desktop
 
     # --- GUI Applications ---
-    # Gaming
-    lutris
-    wowup-cf
-
     # Browsers
     unstable.google-chrome
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default

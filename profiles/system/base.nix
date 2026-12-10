@@ -11,7 +11,6 @@
   boot.loader.grub = {
     enable = true;
     devices = ["nodev"];
-    useOSProber = true;
     efiSupport = true;
   };
 
@@ -29,10 +28,7 @@
     "8.8.8.8"
   ];
 
-  time = {
-    timeZone = "Europe/Istanbul";
-    hardwareClockInLocalTime = true;
-  };
+  time.timeZone = "Europe/Istanbul";
 
   i18n = {
     defaultLocale = "en_US.UTF-8";
@@ -94,7 +90,6 @@
   programs.git = {
     enable = true;
     package = pkgs.gitFull;
-    config.credential.helper = "libsecret";
   };
 
   system.stateVersion = "24.05";

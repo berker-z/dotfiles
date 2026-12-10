@@ -9,6 +9,8 @@
     ./hardware-configuration.nix
     ../../profiles/system/base.nix
     ../../profiles/system/workstation.nix
+    ../../profiles/system/dual-boot.nix
+    ../../profiles/system/gaming.nix
     ../../profiles/system/agent-host.nix
   ];
 

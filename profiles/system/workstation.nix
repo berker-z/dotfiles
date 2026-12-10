@@ -11,11 +11,9 @@
     ../../modules/system/session-environment.nix
   ];
 
-  services.hardware.openrgb.enable = true;
-  hardware.i2c.enable = true;
-  boot.kernelModules = ["i2c-dev"];
-
   security.pam.services.hyprlock = {};
+  # Git keeps HTTPS credentials in the session keyring (gnome-keyring).
+  programs.git.config.credential.helper = "libsecret";
   programs.dconf.enable = true;
   programs.fish.shellAliases = {
     mergio = "bash ~/dotfiles/scripts/mergio.sh";
@@ -122,9 +120,4 @@
     enable = true;
     decompressFonts = true;
   };
-
-  hardware.graphics.enable32Bit = true;
-  programs.gamemode.enable = true;
-  users.users.${primaryUser}.extraGroups = ["gamemode"];
-  programs.steam.enable = true;
 }
