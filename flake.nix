@@ -109,6 +109,10 @@
       codex-cli-nix.overlays.default
       inputs.obsidian-extensions.overlays.default
       (final: prev: {
+        # codex-cli-nix asks for libz, which nixpkgs now aliases to zlib
+        # with a warning on every eval.
+        codex = prev.codex.override {libz = final.zlib;};
+
         # gnome-desktop 51 dropped the RR API from GnomeDesktop-3.0, but the
         # typelib still loads, so lutris 0.5.22 crashes on startup calling
         # GnomeDesktop.RRScreen. Only use it when present (falls back to the
