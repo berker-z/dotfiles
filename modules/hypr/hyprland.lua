@@ -200,6 +200,12 @@ hl.window_rule({ match = { class = "^(thunderbird)$", initial_title = "^()$" }, 
 hl.window_rule({ match = { class = "^(helium)$" }, opacity = "1.0 override 1.0 override 1.0 override" })
 hl.window_rule({ match = { class = "^(com\\.gabm\\.satty)$" }, float = true })
 hl.window_rule({ match = { initial_class = "^(steam_app_3551340)$" }, render_unfocused = true })
+-- Wine's fallback tray: the untitled strip explorer.exe draws when a Wine app
+-- (Battle.net) wants a tray icon and finds no XEmbed tray. Parked out of sight.
+hl.window_rule({
+	match = { class = "^(steam_app_default)$", initial_title = "^()$" },
+	workspace = "special:wine-tray silent",
+})
 hl.window_rule({ match = { initial_title = "^(Picture-in-Picture)$" }, float = true })
 hl.window_rule({ match = { initial_title = "^(Picture-in-Picture)$" }, size = { 910, 550 } })
 
