@@ -10,7 +10,7 @@ hl.monitor({
 local mainMod = "SUPER"
 local terminal = "kitty"
 local fileManager = "marcel-rs"
-local menu = "fuzzel"
+local menu = "cornice launcher" -- fuzzel stays installed as a fallback
 local browser = "helium"
 
 hl.on("hyprland.start", function()
