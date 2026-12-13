@@ -75,6 +75,10 @@
     protobuf
     grpcurl
     unstable.supabase-cli
+    # Global for ad-hoc work and auth profiles (`wrangler auth`, one login per
+    # Cloudflare account, bound to folders); projects still deploy with the
+    # wrangler pinned in their own lockfile.
+    unstable.wrangler
 
     # Editors & Tools
     micro

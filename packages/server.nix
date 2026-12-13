@@ -20,6 +20,7 @@
 
     sops
     age
+    unstable.wrangler # same as on the workstations: global CLI, auth profiles
 
     unstable.claude-code
     hermes-agent-full
