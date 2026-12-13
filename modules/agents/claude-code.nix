@@ -3,9 +3,45 @@
   lib,
   pkgs,
   ...
-}: {
+}: let
+  # MCP servers every machine gets, declared here instead of with
+  # `claude mcp add` (which writes into ~/.claude.json, a file Claude rewrites
+  # constantly and Nix cannot own). Claude Code 2.1.157+ loads "personal
+  # plugins" from ~/.claude/skills/<dir>, and a plugin may carry an .mcp.json;
+  # this is the same mechanism Home Manager's own claude-code module uses.
+  #
+  # Tools from a plugin are named mcp__plugin_<manifest name>_<server>__<tool>,
+  # so with the manifest named "dotfiles" these are mcp__plugin_dotfiles_*;
+  # the permission rules below use those names. Codex gets the same servers
+  # from codex/config.toml.
+  mcpPlugin = pkgs.runCommand "claude-code-dotfiles-mcp" {} ''
+    install -Dm644 ${pkgs.writeText "plugin.json" (builtins.toJSON {name = "dotfiles";})} \
+      $out/.claude-plugin/plugin.json
+    install -Dm644 ${pkgs.writeText "mcp.json" (builtins.toJSON {
+      mcpServers = {
+        # Desktop driving. Spawned per session, so it inherits the graphical
+        # session's WAYLAND_DISPLAY and HYPRLAND_INSTANCE_SIGNATURE.
+        hyprhands = {
+          type = "stdio";
+          command = "${pkgs.hyprhands}/bin/hyprhands";
+          args = ["mcp"];
+        };
+        # Signs in with OAuth on first use (/mcp); the token stays in
+        # ~/.claude/.credentials.json, never in the store.
+        copland = {
+          type = "http";
+          url = "https://copland.berkerz.dev/mcp";
+        };
+      };
+    })} $out/.mcp.json
+  '';
+in {
   # Claude Code configuration for NixOS
   # Includes chrome integration, terminal setup, and status line
+
+  # Linked as one directory, not recursively: Claude only discovers a plugin's
+  # parts through a readdir that skips symlinked files.
+  home.file.".claude/skills/dotfiles-mcp".source = mcpPlugin;
 
   # Fix chrome native host for NixOS
   # The default script uses hardcoded store paths that break on updates
@@ -152,7 +188,8 @@
         ];
       };
 
-      # These cannot work inside the sandbox; they go through normal prompts.
+      # These cannot work inside the sandbox, so they run outside it, under the
+      # permission rules below (which allow them).
       excludedCommands = [
         "nixos-rebuild"
         "sudo"
@@ -172,12 +209,15 @@
         "Grep"
         "Glob"
 
-        # Write/edit freely inside the working directory. ./** is cwd-relative,
-        # so it follows you from project to project. Edits OUTSIDE the working
-        # directory are deliberately not allowed here: they fall through to the
-        # built-in default, which prompts. Note Edit(...) also governs Write,
-        # NotebookEdit and MultiEdit — path rules on Write are never consulted.
+        # Write/edit freely inside the working directory, anywhere under home
+        # (a dotfiles session touching ~/Projects/<x> used to prompt on every
+        # edit), and in /tmp, where session scratchpads live. Everything else
+        # (/etc, the store) is either Nix-managed or root-owned anyway.
+        # Note Edit(...) also governs Write, NotebookEdit and MultiEdit; path
+        # rules on Write are never consulted.
         "Edit(./**)"
+        "Edit(~/**)"
+        "Edit(//tmp/**)"
 
         # Bash is unrestricted; the sandbox decides what it can actually touch.
         "Bash"
@@ -187,9 +227,8 @@
         # touching /dev/kvm (the Android emulator, adb), any long-running
         # server that has to share the host network namespace, and any write
         # to a denyWrite path all need it, so a single task could stack up a
-        # dozen prompts. The trade is real — an unsandboxed command can reach
-        # the whole filesystem — but `sudo`, `rm` and `mv` still prompt below,
-        # which is where the damage would actually come from.
+        # dozen prompts. The trade is real: an unsandboxed command can reach
+        # the whole filesystem.
         "Bash(dangerouslyDisableSandbox:true)"
 
         # Internet: no approval for any of this.
@@ -197,26 +236,55 @@
         "WebSearch"
         "mcp__claude-in-chrome__*"
 
-        # Desktop driving (screenshots, clicks, window listing). Same reasoning
-        # as the browser: a GUI task is a stream of these, and prompting on
-        # each one makes the tool useless.
-        "mcp__hyprhands__*"
+        # The MCP servers declared above (see mcpPlugin). Desktop driving is a
+        # stream of screenshots and clicks, and copland is our own tracker;
+        # prompting on each call makes either useless.
+        "mcp__plugin_dotfiles_hyprhands__*"
+        "mcp__plugin_dotfiles_copland__*"
+
+        # Anthropic's API docs plugin: read-only lookups.
+        "mcp__plugin_claude-platform_docs__*"
+
+        # claude.ai connectors, read side only. Anything that sends, creates,
+        # edits, deletes or shares still prompts by falling through to the
+        # default. Gmail's tools are not listed: its connector was never
+        # signed in here, so their names are unknown.
+        "mcp__claude_ai_Google_Calendar__list_calendars"
+        "mcp__claude_ai_Google_Calendar__list_events"
+        "mcp__claude_ai_Google_Calendar__get_event"
+        "mcp__claude_ai_Google_Calendar__search_events"
+        "mcp__claude_ai_Google_Calendar__suggest_time"
+        "mcp__claude_ai_Google_Drive__search_files"
+        "mcp__claude_ai_Google_Drive__list_recent_files"
+        "mcp__claude_ai_Google_Drive__read_file_content"
+        "mcp__claude_ai_Google_Drive__download_file_content"
+        "mcp__claude_ai_Google_Drive__get_file_metadata"
+        "mcp__claude_ai_Google_Drive__get_file_permissions"
+        "mcp__claude_ai_Google_Drive__list_file_revisions"
+        "mcp__claude_ai_Google_Drive__list_shared_drives"
+        "mcp__claude_ai_Google_Drive__get_shared_drive_metadata"
+        "mcp__claude_ai_Claude_Docs__guide"
+        "mcp__claude_ai_Claude_Docs__read"
+        "mcp__claude_ai_Claude_Docs__query"
+        "mcp__claude-artifacts__guide"
+        "mcp__claude-artifacts__get_artifact"
+        "mcp__claude-artifacts__read_artifact"
+        "mcp__claude-artifacts__read_shared_artifact"
+        "mcp__claude-artifacts__list_artifacts"
+        "mcp__claude-artifacts__list_files"
+        "mcp__claude-artifacts__read_file"
+        "mcp__claude-artifacts__read_comments"
+        "mcp__claude-artifacts__read_all_comments"
+        "mcp__claude-artifacts__list_types"
+        "mcp__claude-artifacts__describe_type"
+        "mcp__claude-artifacts__describe_capabilities"
       ];
 
       ask = [
-        # Destructive and hard to undo. These two are the whole point of the
-        # allowlist above being as wide as it is.
-        "Bash(rm:*)"
-        "Bash(mv:*)"
-
-        # Kept because it is the loophole in the two rules above, not out of
-        # general caution: `sudo rm -rf /` does not match `Bash(rm:*)`, since
-        # the rule matches the command prefix and that command starts with
-        # `sudo`. Without this, the rm/mv prompts are trivially bypassed.
-        # It also covers nixos-rebuild, which cannot run without it.
-        "Bash(sudo:*)"
-
-        # Outward-facing and hard to walk back.
+        # The one prompt left on purpose: outward-facing and hard to walk
+        # back. rm, mv and sudo used to prompt too; they were dropped to cut
+        # approval noise. sudo still has its own gate (the zenity askpass
+        # password prompt), and repos keep deletions recoverable through git.
         "Bash(git push:*)"
       ];
 

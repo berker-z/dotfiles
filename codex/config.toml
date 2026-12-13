@@ -1,4 +1,4 @@
-approval_policy = "on-request"
+approval_policy = "never"
 sandbox_mode = "workspace-write"
 model = "gpt-5.6-sol"
 model_reasoning_effort = "medium"
@@ -115,6 +115,11 @@ approval_mode = "approve"
 [mcp_servers.hyprhands]
 command = "hyprhands"
 args = ["mcp"]
+default_tools_approval_mode = "approve"
+
+[mcp_servers.copland]
+url = "https://copland.berkerz.dev/mcp"
+default_tools_approval_mode = "approve"
 
 [mcp_servers.pixellab]
 url = "https://api.pixellab.ai/mcp"
