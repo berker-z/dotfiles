@@ -241,6 +241,10 @@ in {
         # prompting on each call makes either useless.
         "mcp__plugin_dotfiles_hyprhands__*"
         "mcp__plugin_dotfiles_copland__*"
+        # The same server added by hand (`claude mcp add copland`), as older
+        # setups have it: Claude keeps that entry and hides the plugin's
+        # duplicate, so its tools keep this name.
+        "mcp__copland__*"
 
         # Mutfak (Multiplayer's task manager), which reaches Claude as the
         # "Multilayer" claude.ai connector on every machine signed into the
