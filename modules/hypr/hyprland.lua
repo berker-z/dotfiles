@@ -10,7 +10,6 @@ hl.monitor({
 local mainMod = "SUPER"
 local terminal = "kitty"
 local fileManager = "marcel-rs"
-local menu = "cornice launcher" -- fuzzel stays installed as a fallback
 local browser = "helium"
 
 hl.on("hyprland.start", function()
@@ -129,7 +128,9 @@ hl.bind(
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float())
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
+-- Straight to the running cornice (no process start); fuzzel stays installed
+-- as a fallback: hl.dsp.exec_cmd("fuzzel").
+hl.bind(mainMod .. " + R", hl.dsp.global("cornice:launcher"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 -- A plain toggle can't leave fullscreen in Proton games that ask for it straight
