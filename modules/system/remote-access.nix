@@ -24,6 +24,7 @@
   # all of them. A new machine is one new line here (and on GitHub).
   users.users.${primaryUser}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGaNaidjljN8F0V/vyJ0bolVJv8NMv1Js+BkqsKeopnD berkerz@nixos"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHPbUiCVCey9bZo16tGntEY8EmTpCGW40QshIiC1x+Gg berkerz@laptop"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIx1AoPZBfzHlGRW3Gos6b4bwdqlbkosxDHp++k7ZMpD berkerz@wired"
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJ3bTL25e2RZu0O/HjoYTv1qJvj/Yx1+Wqwo2oGAYDMJ moshi"
   ];
