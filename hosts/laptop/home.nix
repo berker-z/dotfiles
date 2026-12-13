@@ -6,6 +6,7 @@
     ../../profiles/home/common.nix
     ../../profiles/home/workstation.nix
     ../../profiles/home/agents.nix
+    ../../profiles/home/gaming.nix
   ];
 
   home.packages = with pkgs; [
