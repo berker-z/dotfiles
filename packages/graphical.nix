@@ -80,6 +80,11 @@
     # wrangler pinned in their own lockfile.
     unstable.wrangler
 
+    # Throwaway VMs for testing release packages on other distros
+    # (`quickget ubuntu 24.04`, then `quickemu --vm ubuntu-24.04.conf`).
+    # Unstable: quickget's list of distro download URLs goes stale quickly.
+    unstable.quickemu
+
     # Editors & Tools
     micro
 
