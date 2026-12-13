@@ -37,6 +37,11 @@ in {
               command = "bash '${config.home.homeDirectory}/.codex/herdr-agent-state.sh' session";
               timeout = 10;
             }
+            {
+              type = "command";
+              command = "${config.home.homeDirectory}/.local/bin/agents-drift-check";
+              timeout = 10;
+            }
           ];
         }
       ];

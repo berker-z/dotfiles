@@ -6,6 +6,23 @@ file lives in ~/dotfiles/agents/global.md and is linked to ~/.claude/CLAUDE.md
 and ~/.codex/AGENTS.md on every machine. The dotfiles repo is public: nothing
 personal or company-internal goes in here.
 
+## Where agent knowledge goes
+
+- A preference that holds everywhere goes in this file, not in a memory.
+  Memories are for facts about one project.
+- New personal skills go in `~/dotfiles/agents/skills/<name>/`, never straight
+  into `~/.claude/skills`, `~/.agents/skills` or `~/.codex/skills`. Rebuild
+  afterwards so every agent and machine gets the link. A skill that only makes
+  sense in one project lives in that repo (`.claude/skills/`, linked from
+  `.agents/skills/` for Codex).
+- Edit this file and the skills at their paths in ~/dotfiles, not through the
+  links in ~/.claude or ~/.codex. `sed -i` and similar replace a link with a
+  plain file, and the next rebuild throws that edit away.
+- Nothing personal or company-internal goes in ~/dotfiles/agents: the repo is
+  public. That kind of material stays in the project folder it belongs to.
+- A drift check runs at the start of every session and prints only when
+  something is off. If it does, tell me what it says.
+
 ## Identity
 
 - Never add Co-Authored-By, "Generated with ...", or any other AI attribution

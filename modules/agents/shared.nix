@@ -52,5 +52,14 @@ in {
       };
     }
     // skillsUnder ".claude/skills"
-    // skillsUnder ".agents/skills";
+    // skillsUnder ".agents/skills"
+    // {
+      # Run by Claude's and Codex's SessionStart hooks (claude-code.nix,
+      # codex.nix); quiet unless the setup above has drifted.
+      ".local/bin/agents-drift-check" = {
+        source = ./drift-check.sh;
+        executable = true;
+        force = true;
+      };
+    };
 }
