@@ -35,6 +35,6 @@ hl.monitor({
 
 hl.device({
 	name = "elan1201:00-04f3:3098-touchpad",
-	sensitivity = 0.9,
+	sensitivity = 0.6,
 	natural_scroll = true,
 })
