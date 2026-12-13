@@ -10,6 +10,14 @@
     # PAM expands only $HOME and $USER, so $XDG_RUNTIME_DIR would not resolve.
     SSH_AUTH_SOCK = "/run/user/${toString config.users.users.${primaryUser}.uid}/ssh-agent";
 
+    # `sudo -A` from an agent pops a password dialog on this screen, so the
+    # password is typed by me and never passes through the agent (see the
+    # elevation skill). Workstations only: on wired nothing sets this, so
+    # `sudo -A` fails at once instead of waiting for a prompt nobody sees.
+    SUDO_ASKPASS = "${pkgs.writeShellScript "agent-askpass" ''
+      exec ${pkgs.zenity}/bin/zenity --password --title="sudo: an agent is asking for root"
+    ''}";
+
     # session basics
     XDG_SESSION_TYPE = "wayland";
     XDG_CURRENT_DESKTOP = "Hyprland";

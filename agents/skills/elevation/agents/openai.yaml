@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elevation"
+  short_description: "Run root commands locally, over SSH and headless"
+  default_prompt: "Use $elevation to run this privileged command the right way for this machine."

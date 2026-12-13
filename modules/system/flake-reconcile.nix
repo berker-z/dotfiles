@@ -97,6 +97,21 @@ in {
     };
   };
 
+  # Deploying on demand needs no password, so an agent can do it headless
+  # (`ssh wired sudo -n systemctl start flake-reconcile.service`). It only
+  # deploys what is already pushed to main, the same as the daily timer.
+  security.sudo.extraRules = [
+    {
+      users = [primaryUser];
+      commands = [
+        {
+          command = "/run/current-system/sw/bin/systemctl start flake-reconcile.service";
+          options = ["NOPASSWD"];
+        }
+      ];
+    }
+  ];
+
   systemd.timers.flake-reconcile = {
     description = "Daily reconciliation with the committed NixOS flake";
     wantedBy = ["timers.target"];

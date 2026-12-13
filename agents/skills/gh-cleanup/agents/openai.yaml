@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub Portfolio Cleanup"
+  short_description: "Polish repositories and profile presentation"
+  default_prompt: "Use $gh-cleanup to audit my public GitHub repositories and improve their portfolio presentation."
