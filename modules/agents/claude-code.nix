@@ -242,6 +242,12 @@ in {
         "mcp__plugin_dotfiles_hyprhands__*"
         "mcp__plugin_dotfiles_copland__*"
 
+        # Mutfak (Multiplayer's task manager), which reaches Claude as the
+        # "Multilayer" claude.ai connector on every machine signed into the
+        # account. Fully allowed by choice, writes included, even though they
+        # are visible to the agency team.
+        "mcp__claude_ai_Multilayer__*"
+
         # Anthropic's API docs plugin: read-only lookups.
         "mcp__plugin_claude-platform_docs__*"
 

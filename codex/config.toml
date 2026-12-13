@@ -121,6 +121,10 @@ default_tools_approval_mode = "approve"
 url = "https://copland.berkerz.dev/mcp"
 default_tools_approval_mode = "approve"
 
+[mcp_servers.mutfak]
+url = "https://mutfak.development-2c4.workers.dev/mcp"
+default_tools_approval_mode = "approve"
+
 [mcp_servers.pixellab]
 url = "https://api.pixellab.ai/mcp"
 http_headers_helper = "$HOME/.local/bin/pixellab-mcp-headers"
