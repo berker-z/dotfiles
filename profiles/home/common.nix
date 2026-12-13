@@ -1,8 +1,4 @@
-{
-  config,
-  primaryUser,
-  ...
-}: {
+{primaryUser, ...}: {
   home = {
     username = primaryUser;
     homeDirectory = "/home/${primaryUser}";
@@ -15,7 +11,11 @@
     settings = {
       "*" = {
         ForwardAgent = false;
-        AddKeysToAgent = "no";
+        # Each machine's own key (see remote-access.nix). On the workstations
+        # it has a passphrase; the first use per login unlocks it into the
+        # agent. wired runs no agent and its key has no passphrase.
+        IdentityFile = "~/.ssh/id_ed25519";
+        AddKeysToAgent = "yes";
         Compression = false;
         ServerAliveInterval = 0;
         ServerAliveCountMax = 3;
@@ -31,7 +31,6 @@
       oracle = {
         HostName = "129.159.24.126";
         User = "hermes";
-        IdentityFile = "${config.home.homeDirectory}/.ssh/id_ed25519_oracle";
         IdentitiesOnly = true;
         ServerAliveInterval = 30;
         ServerAliveCountMax = 3;

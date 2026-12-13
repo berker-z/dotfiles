@@ -18,6 +18,7 @@
     unzip
     zip
 
+    gh
     sops
     age
     unstable.wrangler # same as on the workstations: global CLI, auth profiles

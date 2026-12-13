@@ -53,6 +53,9 @@
 
   users.users.${primaryUser} = {
     isNormalUser = true;
+    # Declared so modules can name /run/user/<uid> at build time (the agent
+    # socket, hermes-gateway's runtime dir); it is what every host already has.
+    uid = 1000;
     shell = pkgs.fish;
     description = primaryUser;
     extraGroups = [

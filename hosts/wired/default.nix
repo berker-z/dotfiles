@@ -24,8 +24,4 @@
       publish-addresses = true;
     };
   };
-
-  users.users.berkerz.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILN38WfMRFyT3mTQDddh+8i88V6/v0LcIplM9mnRbrQF nixos-to-wired"
-  ];
 }

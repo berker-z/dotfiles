@@ -15,7 +15,7 @@
     # agent-browser@0.34.0 (fixed) — Hermes's pinned ^0.26.0 and nixpkgs's
     # 0.27.0 both break CDP attach to a live browser (Page.enable timeout).
     # Hermes discovery checks PATH first, so this wins over its npx fallback.
-    (pkgs.callPackage ../../packages/agent-browser.nix { })
+    (pkgs.callPackage ../../packages/agent-browser.nix {})
   ];
 
   # Copland's daemon, box and tray (flake input pinned to a commit, built
@@ -38,10 +38,11 @@
     install -Dm755 ${../../scripts/ensure-helium-cdp.sh} "$target"
   '';
 
+  services.ssh-agent.enable = true;
+
   programs.ssh.settings.wired = {
     HostName = "wired";
     User = primaryUser;
-    IdentityFile = "${config.home.homeDirectory}/.ssh/id_ed25519_wired";
     IdentitiesOnly = true;
     ServerAliveInterval = 30;
     ServerAliveCountMax = 3;
