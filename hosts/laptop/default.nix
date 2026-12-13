@@ -76,22 +76,24 @@
     };
   };
 
-  # nixos-hardware's generic laptop module enables TLP by default. Keep ASUS
-  # platform profiles owned by asusd/scripts/asus-power-profile.sh instead of another
-  # daemon rewriting profiles on AC/Battery transitions.
-  services.power-profiles-daemon.enable = false;
+  # power-profiles-daemon owns platform_profile and EPP (cornice talks to it
+  # over D-Bus); asusd keeps the per-profile fan curves and the rest of the
+  # hardware. This is upstream asusctl's "external daemon" setup: asusd must
+  # stop switching profiles on AC/battery and stop rewriting EPP, or the two
+  # race. Set over D-Bus because asusd owns and rewrites asusd.ron itself.
+  # nixos-hardware's generic laptop module enables TLP; it conflicts with ppd.
+  services.power-profiles-daemon.enable = true;
   services.tlp.enable = false;
 
-  # Ensure EC/platform fan table starts quiet on boot.
-  systemd.services.asus-profile-quiet = {
-    description = "Set ASUS platform profile to Quiet at boot";
-    wantedBy = ["multi-user.target"];
-    after = ["multi-user.target" "asusd.service"];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "/run/current-system/sw/bin/bash /home/${primaryUser}/dotfiles/scripts/asus-power-profile.sh set Quiet";
-    };
-  };
+  # ppd is only D-Bus activated otherwise; start it at boot so its saved
+  # profile is restored before anyone logs in.
+  systemd.services.power-profiles-daemon.wantedBy = ["multi-user.target"];
+
+  systemd.services.asusd.serviceConfig.ExecStartPost = map (prop: "-${pkgs.systemd}/bin/busctl --system set-property xyz.ljones.Asusd /xyz/ljones xyz.ljones.Platform ${prop} b false") [
+    "ChangePlatformProfileOnAc"
+    "ChangePlatformProfileOnBattery"
+    "PlatformProfileLinkedEpp"
+  ];
 
   # Re-apply ASUS Aura keyboard power state after boot. Without this, asusd can
   # report a non-off brightness while the physical keyboard LEDs stay dark.
@@ -106,26 +108,6 @@
       ExecStart = "/run/current-system/sw/bin/bash /home/${primaryUser}/dotfiles/scripts/asus-kbd-backlight.sh restore";
     };
   };
-
-  systemd.services."cpu-max-freq@" = {
-    description = "Set CPU max frequency (kHz) or restore default";
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "/run/current-system/sw/bin/bash /home/${primaryUser}/dotfiles/scripts/set-cpu-max-freq.sh %i";
-    };
-  };
-
-  security.sudo.extraRules = [
-    {
-      users = [primaryUser];
-      commands = [
-        {
-          command = "/run/current-system/sw/bin/systemctl start cpu-max-freq@*.service";
-          options = ["NOPASSWD"];
-        }
-      ];
-    }
-  ];
 
   environment.sessionVariables = {
     GSK_RENDERER = "ngl";

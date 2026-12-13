@@ -1,50 +1,60 @@
 # Laptop power profiles + fan curves (ASUS ROG, NixOS)
 
-## Profiles and mapping
+## Who owns what
 
-- Quiet: `asus-power-profile.sh set Quiet`
-- Balanced: `asus-power-profile.sh set Balanced`
-- Turbo: `asus-power-profile.sh set Performance`
+- **power-profiles-daemon** owns the profile: `/sys/firmware/acpi/platform_profile`
+  and the amd-pstate EPP. Cornice's bar item (click to cycle) uses Quickshell's
+  `PowerProfiles` service, which talks to ppd over D-Bus. `powerprofilesctl`
+  works too.
+- **asusd** keeps the hardware: per-profile fan curves, LEDs, charge limit.
+  Fn+F5 still cycles the profile through asusd; ppd 0.30 follows the change and
+  sets the EPP, and the bar item updates with it.
 
-`services.power-profiles-daemon` and `services.tlp` are disabled for the laptop.
-`asusd` is the only daemon that should own `/sys/firmware/acpi/platform_profile`.
-The helper script sets both `asusctl profile set --ac <profile>` and
-`asusctl profile set --battery <profile>` so the profile does not flip when the
-charger is connected or removed.
+This is upstream asusctl's documented "external daemon manages profiles" setup.
+For it to work, asusd must not switch profiles or EPP itself. The `asusd` unit
+has an `ExecStartPost` in `hosts/laptop/default.nix` that turns these off over
+D-Bus on every start: `ChangePlatformProfileOnAc`, `ChangePlatformProfileOnBattery`
+and `PlatformProfileLinkedEpp`. Don't hand-edit `asusd.ron`, because asusd
+rewrites it. TLP stays disabled because it conflicts with ppd.
 
-## Fan curve notes (opt-in behavior)
+ppd remembers the last profile across reboots.
 
-Custom fan curves are persistent once set. The bar item (cornice, click to cycle) is wired so:
+| Bar label | ppd profile   | platform_profile |
+|-----------|---------------|------------------|
+| Quiet     | power-saver   | quiet            |
+| Balanced  | balanced      | balanced         |
+| Turbo     | performance   | performance      |
 
-- **Quiet** disables custom Balanced/Performance curves so BIOS defaults are used.
-- **Balanced/Performance** applies custom low-noise curves for those profiles.
+## Fan curves (one-time, stored by asusd)
 
-If you want to opt out later, switch to **Quiet** once to disable custom curves,
-then drop the PowerProfile item from cornice.
-
-## Quiet-derived curve blending
-
-Balanced and Performance are set to reuse the Quiet curve at low temperatures, then ramp harder at high temps.
+asusd stores a curve for each profile in `/etc/asusd/fan_curves.ron` and writes
+it to the EC whenever the profile changes. Set the curves once; nothing needs
+to re-apply them. Quiet keeps the BIOS curve (custom curves disabled).
 
 Balanced (quiet until 66c):
-- CPU: 45c:0,50c:15,53c:18,57c:28,61c:40,70c:70,82c:100,98c:142
-- GPU: 45c:0,50c:20,53c:24,57c:34,61c:48,66c:80,70c:110,98c:147
+
+```sh
+asusctl fan-curve --mod-profile Balanced --fan cpu --data 45c:0,50c:15,53c:18,57c:28,61c:40,70c:70,82c:100,98c:142
+asusctl fan-curve --mod-profile Balanced --fan gpu --data 45c:0,50c:20,53c:24,57c:34,61c:48,66c:80,70c:110,98c:147
+asusctl fan-curve --mod-profile Balanced --enable-fan-curves true
+```
 
 Performance (quiet until 45c):
-- CPU: 45c:0,48c:18,52c:22,56c:32,60c:45,64c:80,68c:120,98c:163
-- GPU: 45c:0,48c:20,52c:26,56c:36,60c:52,64c:90,68c:130,98c:175
 
-## Balanced max frequency cap
+```sh
+asusctl fan-curve --mod-profile Performance --fan cpu --data 45c:0,48c:18,52c:22,56c:32,60c:45,64c:80,68c:120,98c:163
+asusctl fan-curve --mod-profile Performance --fan gpu --data 45c:0,48c:20,52c:26,56c:36,60c:52,64c:90,68c:130,98c:175
+asusctl fan-curve --mod-profile Performance --enable-fan-curves true
+```
 
-Balanced mode applies a CPU max frequency cap to keep boost spikes down:
+To go back to BIOS curves for a profile:
+`asusctl fan-curve --mod-profile <Profile> --enable-fan-curves false`.
 
-- Balanced: `3200000` (3.2 GHz)
-- Performance: `restore` (use `cpuinfo_max_freq`)
-- Quiet: `3200000` (3.2 GHz)
+## CPU boost
 
-Applied via systemd:
-
-- `systemctl start cpu-max-freq@3200000.service`
-- `systemctl start cpu-max-freq@restore.service`
-
-NOPASSWD sudo rule allows `systemctl start cpu-max-freq@*.service` without a password.
+The old 3.2 GHz `scaling_max_freq` cap is gone. 3.2 GHz is the 5800HS base
+clock, so the cap only switched boost off. Power-saver sets EPP to `power`,
+which already holds boost back. If Quiet is still too loud, the clean fix is a
+Nix-store service that watches ppd's `ActiveProfile` and writes
+`/sys/devices/system/cpu/cpufreq/boost`. Don't bring back a script that runs
+from the home directory with a sudo rule.
