@@ -131,6 +131,8 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float())
 -- Straight to the running cornice (no process start); fuzzel stays installed
 -- as a fallback: hl.dsp.exec_cmd("fuzzel").
 hl.bind(mainMod .. " + R", hl.dsp.global("cornice:launcher"))
+-- cornice's notepad: shows it, or hides it when it already has focus.
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("cornice notepad"))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))
 -- A plain toggle can't leave fullscreen in Proton games that ask for it straight
