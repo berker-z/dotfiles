@@ -44,6 +44,13 @@
     # hyprhands itself changes. Its runtime tools are a PATH suffix behind
     # the system's own, so the separate pin is harmless.
     hyprhands.url = "github:berker-z/hyprhands";
+    # The bar and desktop shell, its own repo since it moved out of
+    # modules/quickshell. Follows nixpkgs so it runs on the same Quickshell
+    # the rest of the system has.
+    cornice = {
+      url = "github:berker-z/cornice";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # hermes-agent patches patchelf with a fix written for 0.19.2, and unstable
     # went back to patchelf 0.15.2 (2026-11-07), so the patch fails to apply.
     # Held on the last unstable it built against; drop this once hermes'
@@ -213,6 +220,8 @@
               home-manager.sharedModules = [
                 helium-browser.homeModules.default
                 marcel.homeManagerModules.default
+                # programs.cornice: the bar, its `cornice` command and Hyprland fragment.
+                inputs.cornice.homeManagerModules.default
                 # services.copland: the daemon (and tray) as user services; off unless a host enables it.
                 inputs.copland.homeManagerModules.default
               ];

@@ -44,6 +44,26 @@
         "type": "github"
       }
     },
+    "cornice": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797161871,
+        "narHash": "sha256-lLUOnBir1XuLfOLd670UYEFyX0x3GiW6Kjlm8uSS4b4=",
+        "owner": "berker-z",
+        "repo": "cornice",
+        "rev": "3f8352f4296a94c378ec194c0ce471d2abc4c30c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "berker-z",
+        "repo": "cornice",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1787326676,
@@ -587,6 +607,7 @@
       "inputs": {
         "codex-cli-nix": "codex-cli-nix",
         "copland": "copland",
+        "cornice": "cornice",
         "helium-browser": "helium-browser",
         "herdr": "herdr",
         "hermes-agent": "hermes-agent",
