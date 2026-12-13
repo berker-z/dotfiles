@@ -63,8 +63,13 @@ It pulls the pushed `main` and switches to it. Push the dotfiles first.
   runs the exact command, and tell him to type the password there:
 
   ```bash
-  setsid kitty --hold ssh -t laptop sudo nixos-rebuild switch --flake /home/berkerz/dotfiles#laptop &
+  setsid kitty --hold ssh -t laptop sudo -p "'LAPTOP (rebuild) - password for berkerz: '" \
+    nixos-rebuild switch --flake /home/berkerz/dotfiles#laptop &
   ```
+
+  Always name the machine and the action in the prompt with `sudo -p`. Window
+  titles aren't visible on this desktop, and two identical password prompts
+  are impossible to tell apart.
 
   Pull the dotfiles on the target first, over a normal SSH connection. Then
   check the result over a separate `ssh -o BatchMode=yes` connection; a closed
