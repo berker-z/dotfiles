@@ -18,6 +18,10 @@ hl.bind("XF86KbdBrightnessDown", hl.dsp.exec_cmd(keyboardBacklight .. " prev"))
 hl.bind("code:238", hl.dsp.exec_cmd(keyboardBacklight .. " next"))
 hl.bind("code:237", hl.dsp.exec_cmd(keyboardBacklight .. " prev"))
 
+-- Fn+F5 (fan key) arrives as KEY_PROG4 from the N-KEY keyboard and the
+-- kernel does not act on it. Run the same cycle as the cornice bar item.
+hl.bind("XF86Launch4", hl.dsp.exec_cmd("cornice profile"))
+
 hl.monitor({
 	output = "eDP-1",
 	mode = "preferred",

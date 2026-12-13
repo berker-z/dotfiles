@@ -7,8 +7,10 @@
   `PowerProfiles` service, which talks to ppd over D-Bus. `powerprofilesctl`
   works too.
 - **asusd** keeps the hardware: per-profile fan curves, LEDs, charge limit.
-  Fn+F5 still cycles the profile through asusd; ppd 0.30 follows the change and
-  sets the EPP, and the bar item updates with it.
+  It applies the matching fan curve whenever platform_profile changes.
+- **Fn+F5** arrives as `KEY_PROG4` (`XF86Launch4`) from the N-KEY keyboard; the
+  kernel does not act on it. `hosts/laptop/hyp2.lua` binds it to
+  `cornice profile`, which runs the exact same cycle as clicking the bar item.
 
 This is upstream asusctl's documented "external daemon manages profiles" setup.
 For it to work, asusd must not switch profiles or EPP itself. The `asusd` unit
