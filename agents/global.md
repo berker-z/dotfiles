@@ -16,8 +16,8 @@ personal or company-internal goes in here.
 
 ## Git
 
-- Commit only when I ask, directly on the current branch. No feature branches
-  unless I ask for one.
+- Commit freely when a piece of work is done, directly on the current branch.
+  No feature branches unless I ask for one.
 - Commit messages are one short lowercase present-tense line with no body,
   unless the repo's own history says otherwise.
 - Pushing, deploying and anything that writes to production need an explicit
