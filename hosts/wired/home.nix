@@ -15,7 +15,6 @@
   # Copland's README, "Setting up a machine to run agents".
   services.copland = {
     enable = true;
-    autostart = true;
     package = pkgs.copland;
     runtimes = with pkgs; [unstable.claude-code git gh];
   };

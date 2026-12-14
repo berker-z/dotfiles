@@ -28,19 +28,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "dir": "daemon",
-        "lastModified": 1797243435,
-        "narHash": "sha256-3C4GDdIohN03vyiz5yrrvqPFNOl7vTm9sN8i9aNimQw=",
+        "lastModified": 1797269596,
+        "narHash": "sha256-f3k4yRQLg8n5h6xZlSeLfxDDRBQjflGE6nzCm52dncw=",
         "owner": "berker-z",
         "repo": "copland",
-        "rev": "af9aeb6b85bbfa3cfe1115b2d7d36ce12faee106",
+        "rev": "fa7a21808afa52cf594d9e462964654c8edf3989",
         "type": "github"
       },
       "original": {
-        "dir": "daemon",
         "owner": "berker-z",
         "repo": "copland",
-        "rev": "af9aeb6b85bbfa3cfe1115b2d7d36ce12faee106",
         "type": "github"
       }
     },

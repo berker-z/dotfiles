@@ -32,13 +32,13 @@
     marcel = {
       url = "github:berker-z/marcel";
     };
-    # Copland's agent box, pinned to a commit (or a release tag): the system
-    # only moves when this line does. Not following nixpkgs: copland pins its
+    # Copland's agent box. The lock holds the commit; move it with
+    # `nix flake update copland`. Not following nixpkgs: copland pins its
     # own nixpkgs and crane, so its compiled dependencies match
     # copland.cachix.org (profiles/system/base.nix). The box itself is built
     # against this nixpkgs (lib.mkCopland below), so it shares a glibc with
     # the GPU driver it loads.
-    copland.url = "github:berker-z/copland/af9aeb6b85bbfa3cfe1115b2d7d36ce12faee106?dir=daemon";
+    copland.url = "github:berker-z/copland";
     # Not following nixpkgs: hyprhands is built from source, and following
     # meant rebuilding it on every nixpkgs bump rather than only when
     # hyprhands itself changes. Its runtime tools are a PATH suffix behind

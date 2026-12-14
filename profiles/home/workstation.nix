@@ -27,11 +27,9 @@
   # run agents".
   services.copland = {
     enable = true;
-    autostart = true;
     package = pkgs.copland;
     runtimes = with pkgs; [unstable.claude-code git gh];
     tray.enable = true;
-    tray.autostart = true;
   };
 
   # Hermes rejects symlinked cron scripts whose resolved target is outside
