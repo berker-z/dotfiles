@@ -38,7 +38,7 @@
     # copland.cachix.org (profiles/system/base.nix). The box itself is built
     # against this nixpkgs (lib.mkCopland below), so it shares a glibc with
     # the GPU driver it loads.
-    copland.url = "github:berker-z/copland/1b47507b625a29e5684f2832a70cb713152a0e63?dir=daemon";
+    copland.url = "github:berker-z/copland/244a1c97cf68acbd8332c7be24777c2455a03b09?dir=daemon";
     # Not following nixpkgs: hyprhands is built from source, and following
     # meant rebuilding it on every nixpkgs bump rather than only when
     # hyprhands itself changes. Its runtime tools are a PATH suffix behind
