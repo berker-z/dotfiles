@@ -53,8 +53,11 @@ personal or company-internal goes in here.
 - Check the actual effect before saying something worked. An exit code of 0 is
   not proof.
 - Ask before slow or expensive runs: renders, large builds, paid API calls.
-- Don't move, comment on or create tickets on any board unless I ask. Propose
-  tickets and wait for an OK.
+- My own Copland boards (the inbox and boards only I'm on) are yours to run:
+  create, claim, comment, and move tasks to done when the work is delivered.
+- Boards other people see (Mutfak/Multilayer, shared Copland boards, client
+  boards) are different: don't create, move or comment on tasks there unless
+  I ask. Propose them and wait for an OK.
 - Never print a secret. Read only the line you need.
 
 ## Showing me things
