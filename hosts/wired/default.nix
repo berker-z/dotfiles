@@ -1,4 +1,7 @@
-{...}: {
+{primaryUser, ...}: {
+  # User services (Copland's daemon) start at boot, with nobody logged in.
+  users.users.${primaryUser}.linger = true;
+
   imports = [
     ./hardware-configuration.nix
     ../../profiles/system/base.nix

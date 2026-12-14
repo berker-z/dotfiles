@@ -21,13 +21,17 @@
   # Copland's daemon, box and tray (flake input pinned to a commit, built
   # against this nixpkgs; see flake.nix). daemon.toml and its tokens come from `copland-daemon --setup`
   # on each machine, never from the store; never use `--install-service` here,
-  # this is that unit, declared. Started by hand from the package's "Copland
-  # Daemon" launcher, never at login (autostart and tray.autostart are off).
+  # this is that unit, declared. Always on, from login: which machine works
+  # for an agent is chosen in Copland (/wired), and a box that is off there
+  # starts nothing. Setup steps: Copland's README, "Setting up a machine to
+  # run agents".
   services.copland = {
     enable = true;
+    autostart = true;
     package = pkgs.copland;
     runtimes = with pkgs; [unstable.claude-code git gh];
     tray.enable = true;
+    tray.autostart = true;
   };
 
   # Hermes rejects symlinked cron scripts whose resolved target is outside
