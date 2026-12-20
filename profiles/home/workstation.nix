@@ -11,13 +11,6 @@
     ../../modules/agents/hyperframes.nix
   ];
 
-  home.packages = [
-    # agent-browser@0.34.0 (fixed) — Hermes's pinned ^0.26.0 and nixpkgs's
-    # 0.27.0 both break CDP attach to a live browser (Page.enable timeout).
-    # Hermes discovery checks PATH first, so this wins over its npx fallback.
-    (pkgs.callPackage ../../packages/agent-browser.nix {})
-  ];
-
   # Copland's daemon, box and tray (flake input pinned to a commit, built
   # against this nixpkgs; see flake.nix). daemon.toml and its tokens come from `copland-daemon --setup`
   # on each machine, never from the store; never use `--install-service` here,
