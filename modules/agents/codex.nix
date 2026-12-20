@@ -1,9 +1,10 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
-  codexConfigPath = "${config.home.homeDirectory}/dotfiles/codex/config.toml";
+  mergePython = pkgs.python3.withPackages (ps: [ps.tomli-w]);
   codexForHerdr = pkgs.symlinkJoin {
     name = "codex-with-herdr-detection";
     paths = [pkgs.codex];
@@ -19,10 +20,16 @@ in {
     pkgs.mcp-proxy
   ];
 
-  home.file.".codex/config.toml" = {
-    source = config.lib.file.mkOutOfStoreSymlink codexConfigPath;
-    force = true;
-  };
+  # A writable file, not a link into the repo: Codex records trusted folders
+  # and approved hooks in it, and those stay on the machine (the repo is
+  # public, and a write there left the tree dirty, which stops wired's
+  # flake-reconcile). Each activation rewrites it from codex/config.toml and
+  # keeps only those entries, so any other setting changed in Codex lasts
+  # until the next rebuild: change it in the repo instead.
+  home.activation.codexConfig = lib.hm.dag.entryAfter ["linkGeneration"] ''
+    run ${mergePython}/bin/python3 ${./codex-config-merge.py} \
+      ${../../codex/config.toml} "$HOME/.codex/config.toml"
+  '';
 
   # Herdr cannot infer Codex from the Nix package's `codex-raw` process name.
   # The wrapper above supplies its supported process hint, while these hooks
