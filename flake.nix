@@ -209,6 +209,10 @@
             yorha.nixosModules.yorha-grub-theme
             ./hosts/${hostName}/default.nix
             {nixpkgs.overlays = overlays;}
+            # The commit this system was built from (`nixos-version
+            # --configuration-revision`); cornice compares it with the repo
+            # to show when the running system is behind.
+            {system.configurationRevision = self.rev or self.dirtyRev or null;}
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
