@@ -45,7 +45,8 @@ restore() {
   local attempt
 
   for attempt in 1 2 3 4 5; do
-    "$asusctl" aura power keyboard --boot --awake --sleep --shutdown
+    # No --sleep: the firmware's sleep lighting is a flashing animation.
+    "$asusctl" aura power keyboard --boot --awake --shutdown
     "$asusctl" leds set high
 
     if [[ "$(cat "$led")" == "3" ]]; then
