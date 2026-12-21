@@ -2,6 +2,7 @@
 
 - 2026-03-08: Investigate broken IPv6 on laptop Wi-Fi (no global IPv6 route; IPv6 connections fail). Check router/ISP IPv6 config and consider proper IPv6 enablement or disabling IPv6 advertisement if upstream is broken.
 - 2026-06-19: ? Investigate whether `org/gnome/desktop/interface.document-font-name` should be managed at all; it may be redundant with `font-name` or affect app/browser font behavior unexpectedly.
+- 2026-12-21: The archive project: collect, dedupe and sort years of photos, phone backups and old files from every machine. Plan in `ARCHIVE.md`.
 - 2026-12-21: Cornice needs a real settings menu. Settings are now scattered: the watched folders have their own view inside the folders popover, and everything else is Nix options or hidden IPC calls. Design one place to reach them. It should include a visual bar layout editor: drag modules to reorder them, group them into islands or split them out into their own, and add or remove separators. The layout would live in the state file like the folder list.
 
 ## Reference
