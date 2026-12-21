@@ -48,8 +48,15 @@
   # Hyprland 0.54 uses Aquamarine's AQ_DRM_DEVICES for GPU selection. The
   # stable by-path names contain colons, so expose a colon-free symlink for
   # the AMD iGPU and make the compositor pin to that from hyp2.lua.
+  #
+  # Only the power button wakes the laptop from suspend: no wake from the USB
+  # controllers (mouse receiver, keyboard, anything plugged in), the lid or the
+  # charger. The RTC alarm stays enabled for timed wakeups.
   services.udev.extraRules = ''
     KERNEL=="card*", KERNELS=="0000:04:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/amd-igpu"
+    ACTION=="add", SUBSYSTEM=="pci", DRIVER=="xhci_hcd", ATTR{power/wakeup}="disabled"
+    ACTION=="add", SUBSYSTEM=="platform", DRIVER=="acpi-button", KERNEL=="PNP0C0D:*", ATTR{power/wakeup}="disabled"
+    ACTION=="add", SUBSYSTEM=="power_supply", KERNEL=="AC*", ATTR{power/wakeup}="disabled"
   '';
 
   hardware.nvidia = {
