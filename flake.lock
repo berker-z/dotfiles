@@ -48,11 +48,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797834761,
-        "narHash": "sha256-cjh8AdSi6V08baAWr3Il6N78M0qvZpU+xpcdoCUUhwk=",
+        "lastModified": 1797835782,
+        "narHash": "sha256-TTQe+Amdp9oVNDNZjqP6kqBNoDCSToz+lmj59zJKCCU=",
         "owner": "berker-z",
         "repo": "cornice",
-        "rev": "42581832dc185b8f7e125b93ba4f1505d018a690",
+        "rev": "8d70d43bb75e9f3d6648754fce410d79427b3baf",
         "type": "github"
       },
       "original": {
